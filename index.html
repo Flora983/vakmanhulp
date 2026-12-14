@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vakmanhulp – nooit meer een klant verliezen door een gemiste oproep</title>
+<meta name="description" content="Vakmanhulp stuurt elke beller die u mist meteen een sms. Zo verliest u geen klant terwijl u op de werf staat. Voor kleine vakmensen in Vlaanderen.">
+<style>
+  :root{
+    --navy:#14213d; --navy-2:#1f3160; --orange:#f08a24; --orange-d:#d97512;
+    --cream:#fbf7f1; --text:#1d2433; --muted:#5b6475; --line:#e8e2d8; --green:#2f8f5b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:18px 0;border-bottom:1px solid var(--line);background:#fff}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .logo{font-weight:800;font-size:22px;color:var(--navy);text-decoration:none;letter-spacing:-.3px}
+  .logo span{color:var(--orange)}
+  .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:10px;transition:background .15s}
+  .btn:hover{background:var(--orange-d)}
+  .btn.small{padding:10px 16px;font-size:15px}
+  .btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+  .btn.ghost:hover{background:var(--navy);color:#fff}
+
+  .hero{background:var(--cream);padding:72px 0 64px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--navy-2);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:44px;line-height:1.12;color:var(--navy);letter-spacing:-.8px;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--orange)}
+  .lead{font-size:19px;color:var(--muted);margin-bottom:28px;max-width:540px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .note{font-size:14px;color:var(--muted);margin-top:12px}
+
+  .phone{background:var(--navy);border-radius:34px;padding:16px;max-width:330px;margin:0 auto;box-shadow:0 20px 50px rgba(20,33,61,.25)}
+  .screen{background:#eef1f6;border-radius:22px;padding:18px 14px 22px;min-height:400px}
+  .screen .top{text-align:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .bubble{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.4;margin-bottom:10px}
+  .bubble.in{background:#fff;border-bottom-left-radius:5px}
+  .bubble.out{background:var(--orange);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .missed{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px;color:#b4232c;font-weight:600}
+  .mail{background:#fff;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:16px;border-left:4px solid var(--green)}
+  .mail b{display:block;color:var(--navy)}
+
+  section{padding:72px 0}
+  h2{font-size:32px;color:var(--navy);letter-spacing:-.4px;line-height:1.2;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px;font-size:18px}
+  .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+
+  .problem{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card .ic{font-size:28px;margin-bottom:10px}
+  .card h3{font-size:19px;color:var(--navy);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:16px}
+
+  .steps{background:var(--navy);color:#fff}
+  .steps h2{color:#fff}.steps .sub{color:#c9d1e3}
+  .step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--navy-2);border-radius:16px;padding:26px}
+  .num{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:#c9d1e3;font-size:16px}
+
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;max-width:820px;margin:0 auto}
+  .benefit{display:flex;gap:12px;align-items:flex-start}
+  .check{flex:none;width:26px;height:26px;border-radius:50%;background:#e4f3ea;color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+
+  .offer{background:var(--cream)}
+  .offer-box{background:#fff;border:2px solid var(--orange);border-radius:20px;padding:40px;max-width:640px;margin:0 auto;text-align:center}
+  .offer-box .big{font-size:40px;font-weight:800;color:var(--navy);margin:6px 0}
+  .offer-box ul{list-style:none;text-align:left;max-width:380px;margin:22px auto 28px}
+  .offer-box li{padding:6px 0;padding-left:28px;position:relative}
+  .offer-box li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+
+  .faq{max-width:760px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{font-weight:700;color:var(--navy);cursor:pointer;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--orange);font-size:24px;line-height:1}
+  details[open] summary:after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+
+  .about .wrap{max-width:760px}
+  .about p{color:var(--muted);font-size:18px;margin-bottom:14px}
+
+  .final{background:var(--orange);color:#fff;text-align:center}
+  .final h2{color:#fff}
+  .final .btn{background:var(--navy)}
+  .final .btn:hover{background:#0b1427}
+
+  footer{background:var(--navy);color:#c9d1e3;padding:36px 0;font-size:14.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer b{color:#fff}
+
+  @media (max-width:860px){
+    h1{font-size:34px}
+    .hero{padding:48px 0}
+    .hero .wrap,.problem,.step-grid,.benefits{grid-template-columns:1fr}
+    .phone{max-width:300px}
+    section{padding:56px 0}
+    h2{font-size:27px}
+    .offer-box{padding:28px 20px}
+    header .btn.small{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Vakman<span>hulp</span></a>
+    <a class="btn small" href="https://rorisha.app.n8n.cloud/form/12cc9696-03c7-4038-97ef-7423f2353778">Gratis proberen</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Voor kleine vakmensen in Vlaanderen</span>
+      <h1>U staat op de werf.<br>Uw klant krijgt <em>meteen</em> antwoord.</h1>
+      <p class="lead">Mist u een oproep? Vakmanhulp stuurt de beller binnen enkele seconden een sms. Zo belt hij niet de volgende vakman, en u belt terug wanneer het u past.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://rorisha.app.n8n.cloud/form/12cc9696-03c7-4038-97ef-7423f2353778">Probeer 1 maand gratis</a>
+        <a class="btn ghost" href="#hoe">Hoe werkt het?</a>
+      </div>
+      <p class="note">Niets installeren. Geen contract. Wij zetten alles voor u klaar.</p>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="top">Gsm van de klant</div>
+        <div class="missed">📞 U belde Loodgieterij Peeters</div>
+        <div class="bubble in">Sorry, ik sta op een werf en kon niet opnemen. Waarvoor belt u? Antwoord hier, dan bel ik u vandaag terug.</div>
+        <div class="bubble out">Lek onder mijn lavabo, kan u deze week langskomen?</div>
+        <div class="mail"><b>✉️ Mail naar de vakman</b>Nieuw bericht van 0470 12 34 56: "Lek onder mijn lavabo…"</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap center">
+    <h2>Elke gemiste oproep kan een gemiste klus zijn</h2>
+    <p class="sub">U kan niet opnemen met natte handen, op een ladder of onder een auto. Maar wie belt voor een herstelling, wacht niet lang.</p>
+    <div class="problem" style="text-align:left">
+      <div class="card"><div class="ic">📵</div><h3>U kan niet opnemen</h3><p>U bent aan het werk. Dat is normaal. Maar de klant weet dat niet.</p></div>
+      <div class="card"><div class="ic">⏱️</div><h3>De klant wacht niet</h3><p>Geen antwoord? Dan belt hij gewoon de volgende vakman uit Google.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>'s Avonds terugbellen</h3><p>Na een lange dag nog een rij gemiste nummers afbellen, zonder te weten waarvoor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="hoe">
+  <div class="wrap center">
+    <h2>Zo werkt het</h2>
+    <p class="sub">Uw eigen gsm-nummer blijft gewoon hetzelfde.</p>
+    <div class="step-grid" style="text-align:left">
+      <div class="step"><div class="num">1</div><h3>U mist een oproep</h3><p>Neemt u niet op, dan gaat de oproep door naar Vakmanhulp. Dat stellen we samen één keer in.</p></div>
+      <div class="step"><div class="num">2</div><h3>De klant krijgt een sms</h3><p>Binnen enkele seconden: een vriendelijke sms in uw naam, met de vraag waarvoor hij belt.</p></div>
+      <div class="step"><div class="num">3</div><h3>U krijgt een mail</h3><p>Met het nummer en het antwoord van de klant. U weet meteen wie dringend is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap center">
+    <h2>Waarom vakmensen het gebruiken</h2>
+    <p class="sub">Eenvoudig, en het werkt op de achtergrond.</p>
+    <div class="benefits" style="text-align:left">
+      <div class="benefit"><div class="check">✓</div><div><b>Minder verloren klanten.</b> De klant voelt zich meteen geholpen.</div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>U blijft rustig werken.</b> Geen stress als de gsm rinkelt.</div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>Alles op één lijst.</b> Elke gemiste oproep wordt bijgehouden.</div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>Uw eigen tekst.</b> De sms klinkt zoals u.</div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>Niets te installeren.</b> Geen app, geen computerwerk.</div></div>
+      <div class="benefit"><div class="check">✓</div><div><b>Persoonlijk geregeld.</b> Een vast aanspreekpunt in Leuven.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="proberen">
+  <div class="wrap">
+    <div class="offer-box">
+      <p style="color:var(--muted);font-weight:600">Voor de eerste vakmensen rond Leuven</p>
+      <div class="big">1 maand gratis</div>
+      <p style="color:var(--muted)">Proberen zonder risico. Daarna beslist u zelf.</p>
+      <ul>
+        <li>Wij stellen alles voor u in</li>
+        <li>Uw eigen sms-tekst</li>
+        <li>Mail bij elke gemiste oproep</li>
+        <li>Geen contract, op elk moment stoppen</li>
+      </ul>
+      <a class="btn" href="https://rorisha.app.n8n.cloud/form/12cc9696-03c7-4038-97ef-7423f2353778">Ik wil het gratis proberen</a>
+      <p class="note">Het formulier invullen duurt 1 minuut.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="center">Veelgestelde vragen</h2>
+    <div class="faq">
+      <details><summary>Moet ik een nieuw gsm-nummer nemen?</summary><p>Nee. Klanten bellen gewoon uw eigen nummer. Alleen als u niet opneemt, gaat de oproep door naar Vakmanhulp. Dat heet "doorschakelen bij geen antwoord" en stellen we samen in.</p></details>
+      <details><summary>Moet ik een app installeren?</summary><p>Nee. U krijgt de berichten gewoon in uw mailbox. Er is niets te installeren of te leren.</p></details>
+      <details><summary>Kan ik de tekst van de sms zelf kiezen?</summary><p>Ja. We schrijven samen een korte tekst die klinkt zoals u.</p></details>
+      <details><summary>Wat gebeurt er na de gratis maand?</summary><p>Dan beslist u zelf of u verder wil. U zit nergens aan vast, en we spreken samen een vaste maandprijs af.</p></details>
+      <details><summary>Wat gebeurt er met de gegevens van mijn klanten?</summary><p>Die worden alleen gebruikt om u de berichten te bezorgen. We verkopen of delen niets.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="about" style="background:var(--cream)">
+  <div class="wrap">
+    <h2>Wie zit erachter?</h2>
+    <p>Ik ben Flora, ik woon in Leuven. Ik bouw eenvoudige digitale hulpmiddelen voor kleine zelfstandigen.</p>
+    <p>Vakmanhulp is gestart met één doel: dat geen enkele vakman nog een klant verliest omdat hij gewoon aan het werk was. Later komen er extra hulpmiddelen bij, zoals offertes opvolgen en reviews vragen. Altijd rond de vakman.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Mis geen enkele klant meer</h2>
+    <p style="font-size:18px;margin-bottom:26px;opacity:.95">Probeer Vakmanhulp een maand gratis. Wij doen het werk.</p>
+    <a class="btn" href="https://rorisha.app.n8n.cloud/form/12cc9696-03c7-4038-97ef-7423f2353778">Gratis proberen</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Vakmanhulp</b> is een dienst van Munthali BV<br>Meikeverstraat 15, 3010 Leuven</div>
+    <div>Ondernemingsnummer BE 1014.605.548<br><a href="mailto:hallo@vakmanhulp.be">hallo@vakmanhulp.be</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
